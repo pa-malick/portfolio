@@ -11,14 +11,14 @@
     <meta property="og:description" content="Étudiant M2 Data Science & Génie Logiciel à l'UADB. Projets ML, Deep Learning, Big Data déployés en production. Basé à Dakar, Sénégal.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pa-malick.github.io/portfolio/">
-    <meta property="og:image" content="https://pa-malick.github.io/portfolio/photo.png">
+    <meta property="og:image" content="https://pa-malick.github.io/portfolio/avatar.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="800">
     <meta property="og:locale" content="fr_SN">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Papa Malick NDIAYE | Data Scientist & AI Engineer">
     <meta name="twitter:description" content="Étudiant M2 Data Science à l'UADB. ML, Deep Learning, Big Data. Projets déployés en production.">
-    <meta name="twitter:image" content="https://pa-malick.github.io/portfolio/photo.png">
+    <meta name="twitter:image" content="https://pa-malick.github.io/portfolio/avatar.jpg">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center top;
+            object-position: center;
         }
         .avatar-name {
             font-family: var(--font-h);
@@ -849,7 +849,10 @@
         /* ============================
            EDUCATION / TIMELINE
         ============================ */
-        #education { background: var(--bg-light); }
+        #experience { background: var(--bg-light); }
+        #education  { background: var(--bg); }
+        /* la pastille de timeline porte un liseré de la couleur de sa section */
+        #education .tl-dot { border-color: var(--bg); }
 
         .timeline { position: relative; padding-left: 2.25rem; }
         .timeline::before {
@@ -895,29 +898,40 @@
             color: var(--accent);
             margin-bottom: 0.3rem;
         }
-        .tl-degree {
+        .tl-degree, .tl-role {
             font-family: var(--font-h);
             font-weight: 700;
             font-size: 0.98rem;
             color: var(--text-dark);
             margin-bottom: 0.15rem;
         }
-        .tl-school {
+        .tl-school, .tl-org {
             font-size: 0.86rem;
             color: var(--text-mid);
             margin-bottom: 0.6rem;
         }
-        .tl-courses {
+        .tl-courses, .tl-detail {
             font-size: 0.82rem;
             color: var(--text-light);
             line-height: 1.65;
         }
-        .tl-courses b { color: var(--text-mid); font-weight: 600; }
+        .tl-courses b, .tl-detail b { color: var(--text-mid); font-weight: 600; }
+        ul.tl-detail { list-style: none; padding: 0; margin: 0; }
+        ul.tl-detail li { position: relative; padding-left: 0.95rem; margin-bottom: 0.35rem; }
+        ul.tl-detail li:last-child { margin-bottom: 0; }
+        ul.tl-detail li::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0.62em;
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
 
         /* ============================
            LANGUAGES
         ============================ */
-        #languages { background: var(--bg); }
+        #languages { background: var(--bg-light); }
 
         .lang-list {
             display: flex;
@@ -952,7 +966,7 @@
         /* ============================
            CONTACT
         ============================ */
-        #contact { background: var(--bg-light); }
+        #contact { background: var(--bg); }
 
         .contact-grid {
             display: grid;
@@ -1102,6 +1116,7 @@
         <li><a href="#about">À propos</a></li>
         <li><a href="#skills">Compétences</a></li>
         <li><a href="#projects">Projets</a></li>
+        <li><a href="#experience">Expérience</a></li>
         <li><a href="#education">Formation</a></li>
         <li><a href="#languages">Langues</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -1115,6 +1130,7 @@
     <a href="#about"     onclick="closeNav()">À propos</a>
     <a href="#skills"    onclick="closeNav()">Compétences</a>
     <a href="#projects"  onclick="closeNav()">Projets</a>
+    <a href="#experience" onclick="closeNav()">Expérience</a>
     <a href="#education" onclick="closeNav()">Formation</a>
     <a href="#languages" onclick="closeNav()">Langues</a>
     <a href="#contact"   onclick="closeNav()">Contact</a>
@@ -1128,7 +1144,7 @@
     <div class="hero-content">
         <div class="hero-badge">
             <span class="dot"></span>
-            En recherche active de stage / emploi
+            En stage au Ministère du Numérique · ouvert aux opportunités
         </div>
         <h1 class="hero-name">
             Papa Malick<br><span class="hl">NDIAYE</span>
@@ -1165,7 +1181,7 @@
 
             <div class="avatar-card fade-up">
                 <div class="avatar-circle">
-                    <img src="photo.png" alt="Papa Malick NDIAYE">
+                    <img src="avatar.jpg" alt="Papa Malick NDIAYE">
                 </div>
                 <p class="avatar-name">Papa Malick NDIAYE</p>
                 <p class="avatar-role-label">Data Scientist &amp; AI Engineer</p>
@@ -1191,8 +1207,14 @@
                 <p style="font-size:.97rem;color:var(--text-mid);margin-bottom:1rem;line-height:1.85;">
                     Ce que j'aime dans ce domaine, c'est aller jusqu'au bout : de la donnée brute
                     jusqu'au déploiement en production. Mes projets touchent des secteurs variés :
-                    finance, santé, agriculture, tourisme, avec à chaque fois une vraie problématique
-                    terrain et une solution opérationnelle.
+                    santé, finance, agriculture, tourisme, emploi, éducation, avec à chaque fois une vraie
+                    problématique terrain et une solution opérationnelle.
+                </p>
+                <p style="font-size:.97rem;color:var(--text-mid);margin-bottom:1rem;line-height:1.85;">
+                    Je travaille aujourd'hui sur l'interopérabilité des systèmes d'information de l'État
+                    au Ministère des Télécommunications et du Numérique, après un passage comme lead
+                    technique sur un projet de détection d'apprenants à risque chez Xarala. En parallèle,
+                    je livre des applications web à des clients sénégalais en freelance.
                 </p>
                 <p style="font-size:.97rem;color:var(--text-mid);line-height:1.85;">
                     Mon passage par la physique numérique m'a donné une rigueur dans la modélisation
@@ -1233,7 +1255,14 @@
                     <span class="tag hi" data-proj="malaria,sentiment,senegalgpt,drones,cancer">Deep Learning</span>
                     <span class="tag" data-proj="fraud,sentiment">Scikit-learn</span>
                     <span class="tag" data-proj="malaria">TensorFlow / Keras</span>
+                    <span class="tag" data-proj="drones,cancer">PyTorch</span>
                     <span class="tag" data-proj="malaria,drones,cancer">CNN</span>
+                    <span class="tag" data-proj="drones">YOLO</span>
+                    <span class="tag" data-proj="cancer">Vision Transformer (ViT)</span>
+                    <span class="tag hi" data-proj="sentiment,senegalgpt">NLP</span>
+                    <span class="tag hi" data-proj="senegalgpt">LLM &amp; RAG</span>
+                    <span class="tag" data-proj="cancer,senegalgpt,sentiment">Transformers</span>
+                    <span class="tag" data-proj="senegalgpt,drones">HuggingFace</span>
                     <span class="tag" data-proj="fraud,agro,sentiment,opportunity">Pandas</span>
                     <span class="tag" data-proj="fraud,malaria,agro,drones,cancer">NumPy</span>
                     <span class="tag" data-proj="fraud,agro,opportunity">Matplotlib</span>
@@ -1246,21 +1275,25 @@
                 <div class="skill-icon">⚙️</div>
                 <p class="skill-cat">Développement &amp; Outils</p>
                 <div class="tags">
-                    <span class="tag hi" data-proj="fraud,malaria,agro,teranga,sentiment,senegalgpt,pharmacie,drones,cancer,opportunity">Python</span>
+                    <span class="tag hi" data-proj="fraud,malaria,agro,teranga,sentiment,senegalgpt,pharmacie,drones,cancer,opportunity,learner">Python</span>
                     <span class="tag">C++</span>
                     <span class="tag" data-proj="fraud,malaria,teranga,sentiment">Flask</span>
-                    <span class="tag" data-proj="immohab">Next.js / React</span>
+                    <span class="tag" data-proj="learner">FastAPI</span>
+                    <span class="tag" data-proj="immohab,learner">Next.js / React</span>
                     <span class="tag" data-proj="drones,cancer,opportunity">Vue</span>
                     <span class="tag" data-proj="immohab">TypeScript</span>
                     <span class="tag" data-proj="bambouk">HTML / CSS / JS</span>
                     <span class="tag">Git / GitHub</span>
                     <span class="tag" data-proj="fraud,malaria,immohab,opportunity">Docker</span>
-                    <span class="tag" data-proj="teranga,immohab,pharmacie,sencommerce">SQL</span>
-                    <span class="tag" data-proj="teranga,immohab,pharmacie,sencommerce">Bases de données</span>
-                    <span class="tag" data-proj="opportunity">REST API</span>
-                    <span class="tag" data-proj="immohab">Tests automatisés</span>
-                    <span class="tag hi" data-proj="fraud,agro,immohab,opportunity">DevOps</span>
-                    <span class="tag hi" data-proj="immohab,pharmacie,opportunity">Software Engineering</span>
+                    <span class="tag" data-proj="teranga,immohab,pharmacie,sencommerce,learner">SQL</span>
+                    <span class="tag" data-proj="immohab,learner">PostgreSQL</span>
+                    <span class="tag" data-proj="teranga,immohab,pharmacie,sencommerce,learner">Bases de données</span>
+                    <span class="tag" data-proj="opportunity,learner">REST API</span>
+                    <span class="tag" data-proj="immohab,learner">Tests automatisés</span>
+                    <span class="tag" data-proj="immohab">CI/CD (GitHub Actions)</span>
+                    <span class="tag" data-proj="pharmacie">Odoo (ERP)</span>
+                    <span class="tag hi" data-proj="fraud,agro,immohab,opportunity,learner">DevOps</span>
+                    <span class="tag hi" data-proj="immohab,pharmacie,opportunity,learner">Software Engineering</span>
                     <span class="tag" data-proj="agro,opportunity">Streamlit</span>
                 </div>
             </div>
@@ -1273,6 +1306,8 @@
                     <span class="tag" data-proj="fraud,opportunity">Statistiques &amp; Probabilités</span>
                     <span class="tag" data-proj="cancer,sentiment">Algèbre linéaire</span>
                     <span class="tag" data-proj="agro">Équations différentielles</span>
+                    <span class="tag" data-proj="agro">Analyse numérique</span>
+                    <span class="tag" data-proj="agro,fraud">Optimisation</span>
                     <span class="tag" data-proj="agro">Physique avancée</span>
                     <span class="tag" data-proj="agro">Modélisation numérique</span>
                     <span class="tag" data-proj="agro">Simulation</span>
@@ -1290,6 +1325,7 @@
                     <span class="tag" data-proj="teranga">HBase</span>
                     <span class="tag" data-proj="teranga">Apache NiFi</span>
                     <span class="tag" data-proj="teranga">MLflow</span>
+                    <span class="tag" data-proj="drones">ONNX</span>
                     <span class="tag" data-proj="teranga,opportunity">Airflow</span>
                     <span class="tag hi" data-proj="sencommerce">Business Intelligence</span>
                     <span class="tag hi" data-proj="sencommerce">SSIS</span>
@@ -1309,6 +1345,8 @@
                     <span class="tag">Curiosité intellectuelle</span>
                     <span class="tag">Présentation de résultats</span>
                     <span class="tag">Travail en équipe</span>
+                    <span class="tag">Leadership technique</span>
+                    <span class="tag">Encadrement d'équipe</span>
                 </div>
             </div>
 
@@ -1337,6 +1375,30 @@
         </div>
 
         <div class="projects-grid">
+
+            <!-- Projet livré en stage chez Xarala (Squad Djoloff · DJ-01) -->
+            <div class="project-card fade-up" id="p-learner" data-proj="learner">
+                <div class="project-top">
+                    <span class="p-icon">🎓</span>
+                    <span class="p-badge de">Data Engineering</span>
+                </div>
+                <div class="project-body">
+                    <h3 class="p-title">Learner Success · Décrochage des apprenants</h3>
+                    <p class="p-desc">
+                        Un mentor suit cinquante apprenants et découvre le décrochage quand l'apprenant a déjà
+                        disparu. Détection automatique chaque matin à 7 h, par règles explicites, et mail au mentor
+                        uniquement si la situation s'est dégradée : <strong>386 tests</strong>, livré en production.
+                    </p>
+                    <div class="p-tech">
+                        <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
+                        <span>React</span><span>JWT</span>
+                    </div>
+                    <div class="p-links">
+                        <a href="https://learner-success-front.onrender.com/learner-success" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
+                        <button type="button" class="p-link more" data-story="learner"><i class="fas fa-circle-info"></i> Le projet en détail</button>
+                    </div>
+                </div>
+            </div>
 
             <!-- Projet 1 -->
             <div class="project-card fade-up" id="p-fraud" data-proj="fraud">
@@ -1664,6 +1726,60 @@
 </section>
 
 <!-- ========================
+     EXPÉRIENCE
+======================== -->
+<section id="experience">
+    <div class="container">
+        <p class="sec-label fade-up">Où j'ai travaillé</p>
+        <h2 class="sec-title fade-up">Expérience</h2>
+        <p class="sec-sub fade-up">De la donnée publique à l'EdTech et au freelance : des contextes réels, avec des utilisateurs en face.</p>
+
+        <div class="timeline">
+
+            <div class="tl-item fade-up">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <p class="tl-period">Oct. 2026 · en cours</p>
+                    <h3 class="tl-role">Stagiaire Data &amp; Interopérabilité des SI</h3>
+                    <p class="tl-org">Ministère des Télécommunications et du Numérique · Dakar</p>
+                    <ul class="tl-detail">
+                        <li>Les administrations sénégalaises ne partagent pas leurs données : je contribue à la Plateforme d'Interopérabilité Nationale du Sénégal (PINS), qui doit leur permettre d'échanger sans ressaisie.</li>
+                        <li>Analyse et documentation des systèmes, des données et des processus métier ; appui aux projets d'échange de données entre entités publiques.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tl-item fade-up">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <p class="tl-period">Août · Sept. 2026</p>
+                    <h3 class="tl-role">Data &amp; AI Engineer Intern · Lead technique</h3>
+                    <p class="tl-org">Xarala (EdTech) · Dakar</p>
+                    <ul class="tl-detail">
+                        <li>Un apprenant qui décroche se repère trop tard, quand il a déjà abandonné. J'ai construit <b>Learner Success</b>, qui détecte automatiquement les apprenants à risque à partir de leurs données d'apprentissage.</li>
+                        <li>Lead technique de l'équipe : définition de l'architecture, encadrement des développements et présentation du projet aux parties prenantes.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tl-item fade-up">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <p class="tl-period">2025 · en cours</p>
+                    <h3 class="tl-role">Développeur freelance</h3>
+                    <p class="tl-org">PM Digital Lab · Dakar</p>
+                    <ul class="tl-detail">
+                        <li>Solutions web livrées à des clients sénégalais : <b>Bambouk Motors</b> (vitrine automobile) et <b>ImmoHab</b> (gestion locative à trois espaces cloisonnés, plus de 330 tests, déployée).</li>
+                        <li>Du cadrage du besoin client jusqu'à la mise en production et au suivi.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========================
      FORMATION
 ======================== -->
 <section id="education">
@@ -1677,17 +1793,17 @@
             <div class="tl-item fade-up">
                 <div class="tl-dot"></div>
                 <div class="tl-card">
-                    <p class="tl-period">En cours · 2024 à présent</p>
+                    <p class="tl-period">2024 à 2026 · en cours</p>
                     <h3 class="tl-degree">Master 1 &amp; 2 · Data Science &amp; Génie Logiciel</h3>
                     <p class="tl-school">Université Alioune Diop de Bambey (UADB)</p>
-                    <p class="tl-courses"><b>Cours principaux :</b> Programmation logiciel · Data &amp; IA · Développement Web</p>
+                    <p class="tl-courses"><b>Cours principaux :</b> Deep Learning · NLP · Big Data · Cloud · DevOps · Génie logiciel · Mémoire en cours</p>
                 </div>
             </div>
 
             <div class="tl-item fade-up">
                 <div class="tl-dot"></div>
                 <div class="tl-card">
-                    <p class="tl-period">2022 à 2024</p>
+                    <p class="tl-period">2022 à 2023</p>
                     <h3 class="tl-degree">Licence 3 · Physique Numérique</h3>
                     <p class="tl-school">Université Alioune Diop de Bambey (UADB)</p>
                     <p class="tl-courses"><b>Cours principaux :</b> Modélisation numérique · Analyse numérique · Optimisation · Simulation · Traitement des données · Automatique · IoT · Programmation avancée</p>
@@ -1738,14 +1854,14 @@
             <div class="lang-row fade-up">
                 <div class="lang-header">
                     <span class="lang-name">🇫🇷 Français</span>
-                    <span class="lang-pct">Courant · 90%</span>
+                    <span class="lang-pct">C2 · Courant · 90%</span>
                 </div>
                 <div class="lang-bar"><div class="lang-fill" data-w="90"></div></div>
             </div>
             <div class="lang-row fade-up">
                 <div class="lang-header">
                     <span class="lang-name">🇬🇧 Anglais</span>
-                    <span class="lang-pct">Professionnel · 80%</span>
+                    <span class="lang-pct">B2 · Professionnel · 80%</span>
                 </div>
                 <div class="lang-bar"><div class="lang-fill" data-w="80"></div></div>
             </div>
@@ -2145,6 +2261,26 @@ ScrollTrigger.create({
    → résultats → usage réel.
    ========================================================== */
 const PROJECT_STORIES = {
+
+  learner: {
+    icon: '🎓', badge: 'Data Engineering', badgeClass: 'de',
+    title: 'Learner Success · Décrochage des apprenants',
+    who: "Pour le <b>mentor de cohorte</b> d'un centre de formation, celui qui relance une cinquantaine d'apprenants chaque semaine. Ni la direction, ni l'administration : chaque écran répond à une question que se pose ce mentor-là.",
+    problem: "Un mentor ne sait pas lesquels de ses apprenants sont en train de décrocher : il s'en aperçoit quand l'apprenant a déjà disparu, et le rattrapage coûte alors bien plus cher qu'un appel passé à temps. Les signaux existent pourtant déjà : absences en séance, connexions, progression dans les modules. Trois signaux, trois endroits différents, personne pour les regarder ensemble. Et quand une relance est faite, elle finit sur un fichier Excel personnel : quinze jours plus tard, personne ne sait si elle a servi à quelque chose.",
+    solution: "Un tableau de bord ne sert qu'à celui qui pense à l'ouvrir, et un mentor débordé ne l'ouvre pas. L'outil fait donc trois choses dans cet ordre : <b>détecter</b> (feu rouge, orange ou vert par apprenant), <b>expliquer</b> (la règle déclenchée, la valeur observée et le seuil, en français) et surtout <b>prévenir</b>, par un mail envoyé chaque matin à 7 h. Le score repose sur des <b>règles explicites</b>, aucun modèle statistique : il doit pouvoir être justifié devant l'apprenant concerné. Mené en équipe de trois au Xarala Talent Camp, où j'étais lead technique : moteur de scoring, API, base, détection, alertes et mise en ligne.",
+    results: [
+      "Une alerte part quand la situation <b>se dégrade</b>, pas quand elle est simplement mauvaise : un seul mail par mentor et par passage, jamais de mail « rien à signaler ».",
+      "Le niveau de risque n'est stocké nulle part, il est recalculé à chaque lecture : un score stocké se périme et peut être modifié à la main, donc contesté à tort.",
+      "<b>386 tests automatisés</b> (280 backend, 106 frontend), plus 62 tests vérifiant que l'API répond la même chose sur fichiers et sur PostgreSQL.",
+      "Reprise complète du déploiement : le site n'avait jamais réussi un seul appel à l'API, et un <b>secret de signature devinable</b> permettait de forger un jeton valide. Les deux défauts sont désormais détectés au démarrage au lieu de passer inaperçus.",
+      "<b>73 tâches livrées sur 73</b>, backlog vide, trois services en production pour la démonstration du 11 septembre 2026."
+    ],
+    usage: "Le mentor n'ouvre plus l'outil : c'est l'alerte qui vient le chercher dans sa boîte mail, avec le nom, la cohorte et la raison du signalement. Il enregistre sa relance dans la fiche, l'alerte se ferme d'elle-même, et l'activité observée sur les trente jours suivants dit si elle a servi. Une absence justifiée se déclare et fait taire l'alerte sans effacer le risque.",
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Vite', 'JWT', 'pytest', 'Render'],
+    links: [
+      { href: 'https://learner-success-front.onrender.com/learner-success', cls: 'live', icon: 'fas fa-external-link-alt', label: 'Démo live' }
+    ]
+  },
 
   fraud: {
     icon: '🏦', badge: 'Machine Learning', badgeClass: 'ml',
