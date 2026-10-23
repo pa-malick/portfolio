@@ -41,6 +41,6 @@ Je construis des solutions complètes : du pipeline de données au déploiement 
 
 ## Contact
 
-📧 njaymika@gmail.com  
+📧 papamalick.ndiaye@numerique.gouv.sn  
 🔗 [linkedin.com/in/pa-malick-ndiaye](https://linkedin.com/in/pa-malick-ndiaye)  
 🐙 [github.com/pa-malick](https://github.com/pa-malick)
