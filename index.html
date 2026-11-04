@@ -637,21 +637,6 @@
             color: var(--text-dark);
             margin-bottom: 0.9rem;
         }
-        .p-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem;
-            margin-bottom: 1.1rem;
-        }
-        .p-tech span {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            font-size: 0.76rem;
-            font-weight: 500;
-            color: var(--text-mid);
-            padding: 0.22rem 0.6rem;
-            border-radius: 5px;
-        }
         .p-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
         .p-link {
             display: inline-flex;
@@ -1389,10 +1374,6 @@
                         disparu. Détection automatique chaque matin à 7 h, par règles explicites, et mail au mentor
                         uniquement si la situation s'est dégradée : <strong>386 tests</strong>, livré en production.
                     </p>
-                    <div class="p-tech">
-                        <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
-                        <span>React</span><span>JWT</span>
-                    </div>
                     <div class="p-links">
                         <a href="https://learner-success-front.onrender.com/learner-success" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                         <button type="button" class="p-link more" data-story="learner"><i class="fas fa-circle-info"></i> Le projet en détail</button>
@@ -1413,10 +1394,6 @@
                         99 % de réussite et ne sert à rien. 5 algorithmes comparés sur le rappel : <strong>3 fraudes
                         sur 4 interceptées</strong>, service déployé.
                     </p>
-                    <div class="p-tech">
-                        <span>Python</span><span>Scikit-learn</span><span>Flask</span>
-                        <span>Docker</span><span>SMOTE</span>
-                    </div>
                     <div class="p-links">
                         <a href="https://machine-learning-bank-fraud-detection.onrender.com/" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                         <a href="https://github.com/pa-malick/MACHINE_LEARNING---BANK_FRAUD_DETECTION" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1438,10 +1415,6 @@
                         images de frottis rend un pré-diagnostic immédiat depuis un navigateur : <strong>96,64 %
                         d'accuracy</strong>.
                     </p>
-                    <div class="p-tech">
-                        <span>Python</span><span>TensorFlow/Keras</span><span>CNN</span>
-                        <span>Flask</span><span>Docker</span>
-                    </div>
                     <div class="p-links">
                         <a href="https://deep-learning-malaria-detection-znf2.onrender.com" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                         <a href="https://github.com/pa-malick/DEEP_LEARNING-MALARIA_DETECTION" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1463,10 +1436,6 @@
                             de revenu. Prédiction de rendement par culture et par zone, couplant simulation physique et
                             ML, accessible en un lien.
                         </p>
-                        <div class="p-tech">
-                            <span>Python</span><span>Machine Learning</span><span>Streamlit</span>
-                            <span>Simulation physique</span><span>DevOps</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://pa-malick.github.io/Agro_Predict-SN/" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/Agro_Predict-SN" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1488,11 +1457,6 @@
                             temps réel Kafka → Spark → Hive / HBase orchestrée par Airflow, pour décider le jour même.
                             Projet M2 avec <strong>TINE Abdousalam</strong>.
                         </p>
-                        <div class="p-tech">
-                            <span>Flask</span><span>Airflow</span><span>Kafka</span>
-                            <span>Spark Streaming</span><span>Hive</span><span>HBase</span>
-                            <span>NiFi</span><span>MLflow</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://github.com/pa-malick/TerangaSN" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
                             <button type="button" class="p-link more" data-story="teranga"><i class="fas fa-circle-info"></i> Le projet en détail</button>
@@ -1509,14 +1473,10 @@
                     <div class="project-body">
                         <h3 class="p-title">ImmoHab · Gestion locative</h3>
                         <p class="p-desc">
-                            Loyers suivis au cahier, quittances perdues, litiges sans trace commune. Plateforme locative
-                            à trois espaces cloisonnés, réécrite pour rendre l'accès non autorisé impossible par
-                            construction : <strong>plus de 330 tests</strong> sur trois niveaux, déployée.
+                            Entre propriétaire et locataire, tout passe par un cahier et WhatsApp : les retards s'oublient et, au
+                            moindre litige, personne n'a de trace commune. ImmoHab réunit visites, contrats, loyers et pannes
+                            dans un suivi partagé, fiabilisé par <strong>plus de 340 tests</strong>.
                         </p>
-                        <div class="p-tech">
-                            <span>Next.js</span><span>TypeScript</span><span>Prisma</span>
-                            <span>PostgreSQL</span><span>Playwright</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://immohab.vercel.app/" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/Immohab_fullstack" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1537,9 +1497,6 @@
                             Un stock de véhicules qui ne vit que sur WhatsApp est invisible pour l'acheteur qui cherche.
                             Site vitrine responsive : catalogue neuf et occasion, contact direct depuis chaque fiche.
                         </p>
-                        <div class="p-tech">
-                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Netlify</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://amazing-starship-2cc943.netlify.app/" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/BamboukMotors-WebSite" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1561,10 +1518,6 @@
                             toujours trop tard. TF-IDF contre DistilBERT fine-tuné sur 50 000 critiques : <strong>89,2 %
                             d'accuracy</strong>.
                         </p>
-                        <div class="p-tech">
-                            <span>Python</span><span>NLP</span><span>TF-IDF</span>
-                            <span>DistilBERT</span><span>HuggingFace</span><span>Flask</span><span>GSAP</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://sentimentai-df0c.onrender.com" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/SentimentAI" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1586,10 +1539,6 @@
                             n'existe en wolof. Assistant RAG qui répond en français, anglais et wolof à partir des
                             documents officiels.
                         </p>
-                        <div class="p-tech">
-                            <span>Python</span><span>LLM</span><span>RAG</span>
-                            <span>NLP multilingue</span><span>HuggingFace Spaces</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://pamalick00-senegalgpt.hf.space" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/SenegalGPT" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1611,9 +1560,6 @@
                             vitaux. Module Odoo 18 : sorties FEFO, ordonnances tracées, réapprovisionnement déclenché
                             par seuil.
                         </p>
-                        <div class="p-tech">
-                            <span>Python</span><span>Odoo 18</span><span>PostgreSQL</span><span>ERP</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://github.com/pa-malick/pharmacie-management" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
                             <button type="button" class="p-link more" data-story="pharmacie"><i class="fas fa-circle-info"></i> Le projet en détail</button>
@@ -1634,10 +1580,6 @@
                             d'inattention. Pipeline Roboflow → YOLOv11 → ONNX, fuite de données corrigée,
                             <strong>mAP@50 0,86 · précision 0,93</strong>.
                         </p>
-                        <div class="p-tech">
-                            <span>Python</span><span>YOLOv11</span><span>Ultralytics</span>
-                            <span>Roboflow</span><span>ONNX</span><span>Vue</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://pamalick00-detection-drones.static.hf.space" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/Detection_Drones_YOLO" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1658,10 +1600,6 @@
                             Peu de spécialistes, des lames qui s'empilent, un délai de diagnostic qui s'allonge. ViT de
                             Google fine-tuné face à ResNet50, perte pondérée pour ne pas manquer les cas positifs.
                         </p>
-                        <div class="p-tech">
-                            <span>Python</span><span>ViT</span><span>PyTorch</span>
-                            <span>Transformers</span><span>HuggingFace</span><span>Vue</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://pamalick00-cancer-sein-vit.static.hf.space" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/Cancer_Sein_ViT" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1683,10 +1621,6 @@
                             Pipeline Airflow quotidien : collecte, dédoublonnage, anomalies de salaire, tendances de
                             compétences, diffusion dashboard / e-mail / Slack.
                         </p>
-                        <div class="p-tech">
-                            <span>Python</span><span>Airflow</span><span>FastAPI</span><span>Vue</span>
-                            <span>Docker</span><span>Streamlit</span><span>Plotly</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://opportinutysn.netlify.app" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
                             <a href="https://github.com/pa-malick/OpportinutySN" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
@@ -1709,10 +1643,6 @@
                             étoile alimenté par SSIS : <strong>1 714 ventes chargées sur 1 801</strong>, les 87 rejets
                             tracés avec leur motif.
                         </p>
-                        <div class="p-tech">
-                            <span>SSIS</span><span>SQL Server</span><span>T-SQL</span>
-                            <span>Schéma étoile</span><span>ETL</span>
-                        </div>
                         <div class="p-links">
                             <a href="https://github.com/pa-malick/etl-ssis-entrepot-commerce" target="_blank" class="p-link gh"><i class="fab fa-github"></i> GitHub</a>
                             <a href="https://github.com/pa-malick/etl-ssis-entrepot-commerce/blob/main/Compte_rendu.pdf" target="_blank" class="p-link doc"><i class="fas fa-file-pdf"></i> Compte rendu</a>
@@ -1769,7 +1699,7 @@
                     <h3 class="tl-role">Développeur freelance</h3>
                     <p class="tl-org">PM Digital Lab · Dakar</p>
                     <ul class="tl-detail">
-                        <li>Solutions web livrées à des clients sénégalais : <b>Bambouk Motors</b> (vitrine automobile) et <b>ImmoHab</b> (gestion locative à trois espaces cloisonnés, plus de 330 tests, déployée).</li>
+                        <li>Solutions web livrées à des clients sénégalais : <b>Bambouk Motors</b> (vitrine automobile) et <b>ImmoHab</b> (gestion locative à trois espaces cloisonnés, plus de 340 tests, déployée).</li>
                         <li>Du cadrage du besoin client jusqu'à la mise en production et au suivi.</li>
                     </ul>
                 </div>
@@ -2360,16 +2290,17 @@ const PROJECT_STORIES = {
   immohab: {
     icon: '🏠', badge: 'Web · Full-stack', badgeClass: 'web',
     title: 'ImmoHab · Gestion locative',
-    who: 'Pour les <b>propriétaires, agences immobilières et locataires</b>, à Dakar.',
-    problem: "La gestion locative se fait encore au cahier et sur WhatsApp : quittances perdues, loyers en retard qu'on ne suit plus, et surtout aucune trace commune le jour où propriétaire et locataire ne sont pas d'accord. Le litige se règle alors à la parole contre la parole.",
-    solution: "Une plateforme full-stack à <b>trois espaces</b> : un catalogue public filtrable par quartier, type et budget ; un espace propriétaire pour le parc, les contrats, les échéanciers et les encaissements ; un espace locataire pour son bail, ses loyers et ses signalements. La version 1 corrigeait les accès non autorisés route par route ; cette version les rend <b>impossibles par construction</b>, chaque écriture passant par une Server Action validée et contrôlée en un seul endroit.",
+    who: 'Pour les <b>propriétaires et les locataires</b> au Sénégal.',
+    problem: "Au Sénégal, la location se gère encore au cahier et sur WhatsApp. Le propriétaire perd de vue les loyers en retard, le locataire voit ses pannes signalées puis oubliées, et le jour où ils ne sont pas d'accord, aucun des deux n'a de trace commune : le litige se règle parole contre parole.",
+    solution: "ImmoHab réunit toute la location au même endroit, de la recherche du logement à l'encaissement. Le locataire trouve un logement, demande une visite, puis suit son bail, ses échéances et ses signalements. Le propriétaire gère son parc et ses contrats ; les échéances sont générées automatiquement, qu'il loue au jour, à la semaine ou au mois, et il note chaque paiement, en Mobile Money, en espèces ou par virement. <b>Les deux parties s'appuient enfin sur le même historique.</b>",
     results: [
-      "<b>Plus de 330 tests</b> sur trois niveaux : unitaire, intégration sur vraie base, et plus de 75 parcours bout en bout dans un navigateur.",
-      "Priorité donnée aux tests d'autorisation : une ressource qui appartient à quelqu'un d'autre répond exactement comme une ressource inexistante.",
-      "En ligne sur Vercel, base PostgreSQL Neon, migrations appliquées avant que la nouvelle version ne reçoive du trafic."
+      "<b>Plus de 340 tests</b>, dont 65 parcours utilisateur complets joués dans un navigateur, sur bureau et sur mobile.",
+      "Données cloisonnées : la ressource d'un autre utilisateur répond exactement comme une ressource inexistante.",
+      "Utilisable sur téléphone : aucun débordement d'affichage, contrôlé de 320 à 1920 pixels.",
+      "En ligne, avec des tests rejoués automatiquement à chaque envoi de code."
     ],
-    usage: "Une agence y suit son parc, ses encaissements et ses relances ; le locataire retrouve ses quittances sans avoir à les réclamer. La trace écrite devient partagée, donc opposable.",
-    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Zod', 'Playwright'],
+    usage: "Un propriétaire ouvre son tableau de bord et voit ses encaissements du mois et ses impayés en retard. Un locataire signale une panne et le propriétaire indique qui la prend en charge. La démo en ligne utilise des logements et des comptes fictifs.",
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Better Auth', 'Zod', 'Vitest', 'Playwright'],
     links: [
       { href: 'https://immohab.vercel.app/', cls: 'live', icon: 'fas fa-external-link-alt', label: 'Démo live' },
       { href: 'https://github.com/pa-malick/Immohab_fullstack', cls: 'gh', icon: 'fab fa-github', label: 'GitHub' }
