@@ -563,6 +563,51 @@
             box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
+        /* Recherche et filtres (Projets, Formation) */
+        .proj-tools { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.4rem; }
+        .search-box {
+            display: flex; align-items: center; gap: 0.6rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.65rem 0.95rem;
+            max-width: 560px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        .search-box i { color: var(--text-light); font-size: 0.9rem; }
+        .search-box input {
+            flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+            font-family: inherit; font-size: 0.92rem; color: var(--text-dark);
+        }
+        .search-box kbd {
+            font-family: inherit; font-size: 0.72rem; color: var(--text-light);
+            border: 1px solid var(--border); border-radius: 4px; padding: 0.05rem 0.4rem;
+        }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        #eduChips { margin-bottom: 1.6rem; }
+        .chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-mid);
+            font-family: inherit; font-size: 0.8rem; font-weight: 600;
+            padding: 0.38rem 0.85rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .chip:hover { border-color: var(--accent); color: var(--accent); }
+        .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .chip .n { opacity: 0.7; font-weight: 500; margin-left: 0.25rem; }
+        .no-result {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+            font-size: 0.9rem; color: var(--text-mid);
+            padding: 1.5rem 0;
+        }
+        .no-result[hidden] { display: none; }
+        .tl-item.cat-out, .timeline.cat-out, .cert-title.cat-out { display: none; }
+        @media (max-width: 480px) { .search-box kbd { display: none; } }
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -917,6 +962,7 @@
             text-decoration: none;
         }
         .cert-link:hover { text-decoration: underline; }
+        .tl-docs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
         ul.tl-detail { list-style: none; padding: 0; margin: 0; }
         ul.tl-detail li { position: relative; padding-left: 0.95rem; margin-bottom: 0.35rem; }
         ul.tl-detail li:last-child { margin-bottom: 0; }
@@ -1364,6 +1410,16 @@
         <h2 class="sec-title fade-up">Projets</h2>
         <p class="sec-sub fade-up">Des pipelines complets, du nettoyage des données au déploiement. Pas juste des notebooks.</p>
 
+        <!-- Recherche texte + filtre par domaine -->
+        <div class="proj-tools fade-up">
+            <label class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="projSearch" placeholder="Rechercher un projet, une techno, un mot-clé…" aria-label="Rechercher dans les projets" autocomplete="off">
+                <kbd>/</kbd>
+            </label>
+            <div class="chip-row" id="projChips" role="group" aria-label="Filtrer par domaine"></div>
+        </div>
+
         <!-- Barre de filtre : activée par un clic sur un tag de la section Compétences -->
         <div class="filter-bar" id="filterBar" role="status" aria-live="polite">
             <span class="filter-txt">
@@ -1374,6 +1430,8 @@
                 <i class="fas fa-times"></i> Tout afficher
             </button>
         </div>
+
+        <p class="no-result" id="projEmpty" hidden>Aucun projet ne correspond à votre recherche. <button type="button" class="filter-reset" id="projEmptyReset">Tout afficher</button></p>
 
         <div class="projects-grid">
 
@@ -1709,45 +1767,90 @@
         <h2 class="sec-title fade-up">Formation</h2>
         <p class="sec-sub fade-up">Un socle solide en sciences exactes, progressivement orienté vers la Data Science et l'IA.</p>
 
+        <div class="chip-row fade-up" id="eduChips" role="group" aria-label="Filtrer la formation">
+            <button type="button" class="chip active" data-cat="all">Tout</button>
+            <button type="button" class="chip" data-cat="univ">Université</button>
+            <button type="button" class="chip" data-cat="school">Lycée &amp; collège</button>
+            <button type="button" class="chip" data-cat="cert">Certifications</button>
+        </div>
+
         <div class="timeline">
 
-            <div class="tl-item fade-up">
+            <div class="tl-item fade-up" data-cat="univ">
                 <div class="tl-dot"></div>
                 <div class="tl-card">
                     <p class="tl-period">2024 à 2026 · en cours</p>
                     <h3 class="tl-degree">Master 1 &amp; 2 · Data Science &amp; Génie Logiciel</h3>
                     <p class="tl-school">Université Alioune Diop de Bambey (UADB)</p>
                     <p class="tl-courses"><b>Cours principaux :</b> Deep Learning · NLP · Big Data · Cloud · DevOps · Génie logiciel · Mémoire en cours</p>
+                    <div class="tl-docs">
+                        <a class="cert-link" href="https://drive.google.com/file/d/1SX2ECchvWjBIj821fOtmZAQ8poKeGCFt/view" target="_blank" rel="noopener">Attestation de passage M1 →</a>
+                        <a class="cert-link" href="https://drive.google.com/file/d/1-3cSk1gZ2yTJZTQKLuZtz25BVfKNuOg8/view" target="_blank" rel="noopener">Certificat d'inscription M2 →</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="tl-item fade-up">
+            <div class="tl-item fade-up" data-cat="univ">
                 <div class="tl-dot"></div>
                 <div class="tl-card">
                     <p class="tl-period">2022 à 2023</p>
                     <h3 class="tl-degree">Licence 3 · Physique Numérique</h3>
                     <p class="tl-school">Université Alioune Diop de Bambey (UADB)</p>
                     <p class="tl-courses"><b>Cours principaux :</b> Modélisation numérique · Analyse numérique · Optimisation · Simulation · Traitement des données · Automatique · IoT · Programmation avancée</p>
+                    <div class="tl-docs">
+                        <a class="cert-link" href="https://drive.google.com/file/d/1514IcuidfgwGXHY7AgQXNGh4NmXQDcF-/view" target="_blank" rel="noopener">Attestation de réussite · Licence →</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="tl-item fade-up">
+            <div class="tl-item fade-up" data-cat="univ">
                 <div class="tl-dot"></div>
                 <div class="tl-card">
                     <p class="tl-period">2021 à 2022</p>
                     <h3 class="tl-degree">Licence 2 · Maths-Physique-Informatique</h3>
                     <p class="tl-school">Université Alioune Diop de Bambey (UADB)</p>
                     <p class="tl-courses"><b>Cours principaux :</b> Programmation · Mathématiques approfondies · Physique avancée</p>
+                    <div class="tl-docs">
+                        <a class="cert-link" href="https://drive.google.com/file/d/1r5vI7_qf34d-k0hHfbhU7Uo6hGsr7TnP/view" target="_blank" rel="noopener">Attestation de passage L2 →</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="tl-item fade-up">
+            <div class="tl-item fade-up" data-cat="univ">
                 <div class="tl-dot"></div>
                 <div class="tl-card">
                     <p class="tl-period">2020 à 2021</p>
                     <h3 class="tl-degree">Licence 1 · Maths-Physique-Chimie-Informatique</h3>
                     <p class="tl-school">Université Alioune Diop de Bambey (UADB)</p>
                     <p class="tl-courses"><b>Cours principaux :</b> Mathématiques · Physique · Informatique · Chimie</p>
+                    <div class="tl-docs">
+                        <a class="cert-link" href="https://drive.google.com/file/d/1ceR0WqsZ5FjSMZxV_yYqCTGutXam_g2n/view" target="_blank" rel="noopener">Attestation de passage L1 →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tl-item fade-up" data-cat="school">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <p class="tl-period">2018</p>
+                    <h3 class="tl-degree">Baccalauréat · Série S2 (Sciences expérimentales)</h3>
+                    <p class="tl-school">Office du Baccalauréat · Centre de Kaolack</p>
+                    <div class="tl-docs">
+                        <a class="cert-link" href="https://drive.google.com/file/d/15ob04PIvPdliciwyq4pDNEsmSiAODq8y/view" target="_blank" rel="noopener">Diplôme →</a>
+                        <a class="cert-link" href="https://drive.google.com/file/d/1UgO9RuHPKSxyRN79wmst0b9VjVC_tJgP/view" target="_blank" rel="noopener">Attestation →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tl-item fade-up" data-cat="school">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <p class="tl-period">2015</p>
+                    <h3 class="tl-degree">Brevet de Fin d'Études Moyennes (BFEM)</h3>
+                    <p class="tl-school">CEM Tafsir Mignane Sarr · Kaolack</p>
+                    <div class="tl-docs">
+                        <a class="cert-link" href="https://drive.google.com/file/d/13eEwZwaySnoyC7JZDLhib-GRK0Rc76t8/view" target="_blank" rel="noopener">Diplôme →</a>
+                    </div>
                 </div>
             </div>
 
@@ -1756,7 +1859,7 @@
         <h3 class="cert-title fade-up">Certifications</h3>
         <div class="timeline">
 
-            <div class="tl-item fade-up">
+            <div class="tl-item fade-up" data-cat="cert">
                 <div class="tl-dot"></div>
                 <div class="tl-card">
                     <p class="tl-period">Nov. 2026 · valable jusqu'en nov. 2028</p>
@@ -2119,7 +2222,64 @@ gsap.utils.toArray('.tl-item').forEach((item, i) => {
     const countEl    = document.getElementById('filterCount');
     const cards      = Array.from(document.querySelectorAll('.project-card[data-proj]'));
     const skillTags  = Array.from(document.querySelectorAll('.tag[data-proj]'));
+    const search     = document.getElementById('projSearch');
+    const chipRow    = document.getElementById('projChips');
+    const empty      = document.getElementById('projEmpty');
     const navH       = () => (document.getElementById('navbar')?.offsetHeight || 70);
+
+    // Recherche insensible aux accents et à la casse
+    const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const haystack = new Map(cards.map(c => [c, norm(c.textContent)]));
+    const domainOf = c => c.querySelector('.p-badge')?.classList[1] || '';
+
+    // Filtre actif : compétence (tag), domaine (puce), texte (recherche)
+    const state = { skill: null, domain: 'all', query: '' };
+
+    // Puces de domaine construites à partir des badges des cartes
+    const labels = { ml: 'Machine Learning', dl: 'Deep Learning', cv: 'Computer Vision', nlp: 'NLP',
+                     llm: 'LLM · RAG', de: 'Data Engineering', bi: 'BI', web: 'Web', erp: 'ERP' };
+    const counts = {};
+    cards.forEach(c => { const d = domainOf(c); counts[d] = (counts[d] || 0) + 1; });
+    const chipHtml = (key, label, n) =>
+        `<button type="button" class="chip${key === 'all' ? ' active' : ''}" data-domain="${key}">${label}<span class="n">${n}</span></button>`;
+    chipRow.innerHTML = chipHtml('all', 'Tous', cards.length) +
+        Object.keys(labels).filter(k => counts[k]).map(k => chipHtml(k, labels[k], counts[k])).join('');
+    const chips = Array.from(chipRow.querySelectorAll('.chip'));
+
+    function render() {
+        const words = norm(state.query).split(/\s+/).filter(Boolean);
+        let shown = 0;
+        cards.forEach(card => {
+            const match = (!state.skill || state.skill.ids.includes(card.dataset.proj))
+                       && (state.domain === 'all' || domainOf(card) === state.domain)
+                       && words.every(w => haystack.get(card).includes(w));
+            card.classList.toggle('filtered-out', !match);
+            card.classList.toggle('filtered-in', match && !!state.skill);
+            if (match) {
+                shown++;
+                // Neutralise l'état initial de l'animation GSAP (opacity 0)
+                gsap.set(card, { opacity: 1, y: 0 });
+            }
+        });
+
+        skillTags.forEach(t => t.classList.toggle('active', !!state.skill && t === state.skill.tag));
+        chips.forEach(c => c.classList.toggle('active', c.dataset.domain === state.domain));
+
+        if (state.skill) {
+            nameEl.textContent  = state.skill.tag.textContent.trim();
+            countEl.textContent = '· ' + shown + (shown > 1 ? ' projets' : ' projet');
+        }
+        bar.classList.toggle('on', !!state.skill);
+        empty.hidden = shown > 0;
+        ScrollTrigger.refresh();
+    }
+
+    function scrollToProjects() {
+        // La forme à 2 arguments respecte le `scroll-behavior: smooth` du CSS
+        const top = document.getElementById('projects').getBoundingClientRect().top
+                  + window.pageYOffset - navH() - 10;
+        window.scrollTo(0, Math.max(top, 0));
+    }
 
     // Nombre de projets par tag, affiché au survol
     skillTags.forEach(tag => {
@@ -2129,52 +2289,78 @@ gsap.utils.toArray('.tl-item').forEach((item, i) => {
         tag.setAttribute('title', n + (n > 1 ? ' projets concernés' : ' projet concerné'));
     });
 
-    function applyFilter(tag) {
-        const ids = tag.dataset.proj.split(',').map(s => s.trim());
-        let shown = 0;
-
-        cards.forEach(card => {
-            const match = ids.includes(card.dataset.proj);
-            card.classList.toggle('filtered-out', !match);
-            card.classList.toggle('filtered-in', match);
-            if (match) {
-                shown++;
-                // Neutralise l'état initial de l'animation GSAP (opacity 0)
-                gsap.set(card, { opacity: 1, y: 0 });
-            }
-        });
-
-        skillTags.forEach(t => t.classList.toggle('active', t === tag));
-
-        nameEl.textContent  = tag.textContent.trim();
-        countEl.textContent = '· ' + shown + (shown > 1 ? ' projets' : ' projet');
-        bar.classList.add('on');
-
-        ScrollTrigger.refresh();
-
-        // La forme à 2 arguments respecte le `scroll-behavior: smooth` du CSS
-        const top = document.getElementById('projects').getBoundingClientRect().top
-                  + window.pageYOffset - navH() - 10;
-        window.scrollTo(0, Math.max(top, 0));
-    }
-
     window.clearProjectFilter = function () {
-        cards.forEach(c => c.classList.remove('filtered-out', 'filtered-in'));
-        skillTags.forEach(t => t.classList.remove('active'));
-        bar.classList.remove('on');
-        ScrollTrigger.refresh();
+        state.skill = null;
+        render();
     };
+
+    document.getElementById('projEmptyReset').addEventListener('click', () => {
+        state.skill = null; state.domain = 'all'; state.query = ''; search.value = '';
+        render();
+    });
 
     skillTags.forEach(tag => {
         tag.addEventListener('click', () => {
             // Re-cliquer sur le tag actif enlève le filtre
-            if (tag.classList.contains('active')) clearProjectFilter();
-            else applyFilter(tag);
+            if (state.skill && state.skill.tag === tag) { clearProjectFilter(); return; }
+            // Un clic depuis Compétences repart d'une vue propre
+            state.skill  = { tag, ids: tag.dataset.proj.split(',').map(s => s.trim()) };
+            state.domain = 'all'; state.query = ''; search.value = '';
+            render();
+            scrollToProjects();
         });
         tag.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tag.click(); }
         });
     });
+
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        state.domain = chip.dataset.domain;
+        render();
+    }));
+
+    search.addEventListener('input', () => { state.query = search.value; render(); });
+    search.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { search.value = ''; state.query = ''; render(); search.blur(); }
+    });
+
+    // Raccourci « / » : aller à la recherche de projets
+    document.addEventListener('keydown', e => {
+        const t = e.target;
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (t.matches && t.matches('input, textarea, select, [contenteditable="true"]')) return;
+        e.preventDefault();
+        scrollToProjects();
+        search.focus({ preventScroll: true });
+    });
+})();
+
+/* ============================================================
+   3 ter. Filtre Formation par catégorie
+============================================================ */
+(function () {
+    const section = document.getElementById('education');
+    const chips   = Array.from(section.querySelectorAll('#eduChips .chip'));
+    const items   = Array.from(section.querySelectorAll('.tl-item[data-cat]'));
+    const lines   = Array.from(section.querySelectorAll('.timeline'));
+
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        const cat = chip.dataset.cat;
+        chips.forEach(c => c.classList.toggle('active', c === chip));
+        items.forEach(it => {
+            const match = cat === 'all' || it.dataset.cat === cat;
+            it.classList.toggle('cat-out', !match);
+            if (match) gsap.set(it, { opacity: 1, y: 0 });
+        });
+        // Masque une frise (et son titre) quand toutes ses entrées sont filtrées
+        lines.forEach(line => {
+            const none = !line.querySelector('.tl-item:not(.cat-out)');
+            line.classList.toggle('cat-out', none);
+            const prev = line.previousElementSibling;
+            if (prev && prev.classList.contains('cert-title')) prev.classList.toggle('cat-out', none);
+        });
+        ScrollTrigger.refresh();
+    }));
 })();
 
 // Barres de langues : se remplissent au scroll
