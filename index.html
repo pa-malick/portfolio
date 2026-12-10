@@ -1259,8 +1259,8 @@
                 </p>
                 <p style="font-size:.97rem;color:var(--text-mid);margin-bottom:1rem;line-height:1.85;">
                     Je travaille aujourd'hui sur l'interopérabilité des systèmes d'information de l'État
-                    au Ministère des Télécommunications et du Numérique, après un passage comme lead
-                    technique sur un projet de détection d'apprenants à risque chez Xarala. En parallèle,
+                    au Ministère des Télécommunications et du Numérique, après un passage comme développeur
+                    principal sur un projet de détection d'apprenants à risque chez Xarala. En parallèle,
                     je livre des applications web à des clients sénégalais en freelance.
                 </p>
                 <p style="font-size:.97rem;color:var(--text-mid);line-height:1.85;">
@@ -1331,7 +1331,7 @@
                     <span class="tag" data-proj="immohab">TypeScript</span>
                     <span class="tag" data-proj="bambouk">HTML / CSS / JS</span>
                     <span class="tag">Git / GitHub</span>
-                    <span class="tag" data-proj="fraud,malaria,immohab,opportunity">Docker</span>
+                    <span class="tag" data-proj="fraud,malaria,immohab,opportunity,learner">Docker</span>
                     <span class="tag" data-proj="teranga,immohab,pharmacie,sencommerce,learner">SQL</span>
                     <span class="tag" data-proj="immohab,learner">PostgreSQL</span>
                     <span class="tag" data-proj="teranga,immohab,pharmacie,sencommerce,learner">Bases de données</span>
@@ -1444,7 +1444,7 @@
                 <div class="project-body">
                     <h3 class="p-title">Learner Success · Décrochage des apprenants</h3>
                     <p class="p-desc">
-                        Un mentor suit cinquante apprenants et découvre le décrochage quand l'apprenant a déjà disparu. Chaque matin à 7 h, l'outil repère ceux dont la situation se dégrade et prévient le mentor par mail, avec la raison&nbsp;: <strong>386 tests</strong>, livré en production.
+                        Un mentor suit cinquante apprenants et découvre le décrochage quand l'apprenant a déjà disparu. Chaque matin à 7 h, l'outil repère ceux dont la situation se dégrade et prévient le mentor par mail, avec la raison&nbsp;: <strong>461 tests</strong> en intégration continue, livré en production.
                     </p>
                     <div class="p-links">
                         <a href="https://learner-success-front.onrender.com/learner-success" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Démo live</a>
@@ -1719,11 +1719,12 @@
                 <div class="tl-dot"></div>
                 <div class="tl-card">
                     <p class="tl-period">Août · Sept. 2026</p>
-                    <h3 class="tl-role">Data &amp; AI Engineer Intern · Lead technique</h3>
+                    <h3 class="tl-role">Data &amp; AI Engineer Intern · Développeur principal</h3>
                     <p class="tl-org">Xarala (EdTech) · Dakar</p>
                     <ul class="tl-detail">
                         <li>Un apprenant qui décroche se repère trop tard, quand il a déjà abandonné. J'ai construit <b>Learner Success</b>, qui détecte automatiquement les apprenants à risque à partir de leurs données d'apprentissage.</li>
-                        <li>Lead technique de l'équipe : définition de l'architecture, encadrement des développements et présentation du projet aux parties prenantes.</li>
+                        <li>Développeur principal dans une équipe de 3 : API FastAPI (19 routes), base PostgreSQL (17 tables), moteur de scoring explicable et alertes quotidiennes par mail aux mentors.</li>
+                        <li>Déploiement sur Render et Neon, rendu résilient après une panne de la base, et CI GitHub Actions avec <b>461 tests</b>.</li>
                     </ul>
                 </div>
             </div>
@@ -2373,18 +2374,20 @@ const PROJECT_STORIES = {
     title: 'Learner Success · Décrochage des apprenants',
     who: "Pour le <b>mentor de cohorte</b> d'un centre de formation, celui qui relance une cinquantaine d'apprenants chaque semaine. Ni la direction, ni l'administration : chaque écran répond à une question que se pose ce mentor-là.",
     problem: "Un mentor ne sait pas lesquels de ses apprenants sont en train de décrocher : il s'en aperçoit quand l'apprenant a déjà disparu, et le rattrapage coûte alors bien plus cher qu'un appel passé à temps. Les signaux existent pourtant déjà : absences en séance, connexions, progression dans les modules. Trois signaux, trois endroits différents, personne pour les regarder ensemble. Et quand une relance est faite, elle finit sur un fichier Excel personnel : quinze jours plus tard, personne ne sait si elle a servi à quelque chose.",
-    solution: "Un tableau de bord ne sert qu'à celui qui pense à l'ouvrir, et un mentor débordé ne l'ouvre pas. L'outil fait donc trois choses dans cet ordre : <b>détecter</b> (feu rouge, orange ou vert par apprenant), <b>expliquer</b> (la règle déclenchée, la valeur observée et le seuil, en français) et surtout <b>prévenir</b>, par un mail envoyé chaque matin à 7 h. Le score repose sur des <b>règles explicites</b>, aucun modèle statistique : il doit pouvoir être justifié devant l'apprenant concerné. Mené en équipe de trois au Xarala Talent Camp, où j'étais lead technique : moteur de scoring, API, base, détection, alertes et mise en ligne.",
+    solution: "Un tableau de bord ne sert qu'à celui qui pense à l'ouvrir, et un mentor débordé ne l'ouvre pas. L'outil fait donc trois choses dans cet ordre : <b>détecter</b> (feu rouge, orange ou vert par apprenant), <b>expliquer</b> (la règle déclenchée, la valeur observée et le seuil, en français) et surtout <b>prévenir</b>, par un mail envoyé chaque matin à 7 h. Le score repose sur des <b>règles explicites</b>, aucun modèle statistique : il doit pouvoir être justifié devant l'apprenant concerné. Mené en équipe de trois au Xarala Talent Camp, où j'étais développeur principal : moteur de scoring, API, base, détection, alertes et mise en ligne.",
     results: [
       "Une alerte part quand la situation <b>se dégrade</b>, pas quand elle est simplement mauvaise : un seul mail par mentor et par passage, jamais de mail « rien à signaler ».",
       "Le niveau de risque n'est stocké nulle part, il est recalculé à chaque lecture : un score stocké se périme et peut être modifié à la main, donc contesté à tort.",
-      "<b>386 tests automatisés</b> (280 backend, 106 frontend), plus 62 tests vérifiant que l'API répond la même chose sur fichiers et sur PostgreSQL.",
+      "<b>461 tests automatisés</b> (pytest, Vitest), dont 67 sur une vraie base PostgreSQL, lancés à chaque modification par une CI GitHub Actions avec ruff et ESLint.",
+      "Une semaine après le Demo Day, la base gratuite a expiré et la démo est tombée. Je l'ai rendue résiliente : repli sur fichiers au démarrage, données rechargées chaque jour, script de recette automatisé.",
       "Reprise complète du déploiement : le site n'avait jamais réussi un seul appel à l'API, et un <b>secret de signature devinable</b> permettait de forger un jeton valide. Les deux défauts sont désormais détectés au démarrage au lieu de passer inaperçus.",
       "<b>73 tâches livrées sur 73</b>, backlog vide, trois services en production pour la démonstration du 11 septembre 2026."
     ],
     usage: "Le mentor n'ouvre plus l'outil : c'est l'alerte qui vient le chercher dans sa boîte mail, avec le nom, la cohorte et la raison du signalement. Il enregistre sa relance dans la fiche, l'alerte se ferme d'elle-même, et l'activité observée sur les trente jours suivants dit si elle a servi. Une absence justifiée se déclare et fait taire l'alerte sans effacer le risque.",
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Vite', 'JWT', 'pytest', 'Render'],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Vite', 'JWT', 'pytest', 'Vitest', 'GitHub Actions', 'Docker', 'Render', 'Neon'],
     links: [
-      { href: 'https://learner-success-front.onrender.com/learner-success', cls: 'live', icon: 'fas fa-external-link-alt', label: 'Démo live' }
+      { href: 'https://learner-success-front.onrender.com/learner-success', cls: 'live', icon: 'fas fa-external-link-alt', label: 'Démo live' },
+      { href: 'https://github.com/pa-malick/Xarala_learner_success', cls: 'gh', icon: 'fab fa-github', label: 'GitHub' }
     ]
   },
 
