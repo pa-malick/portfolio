@@ -7,6 +7,14 @@ Je construis des solutions complètes : du pipeline de données au déploiement 
 
 ---
 
+## PM Consult
+
+Mes projets clients et personnels sont signés **PM Consult** (Dakar), ma structure de conseil
+et d'ingénierie : développement web sur mesure, consulting SI, data & IA.
+Réalisations livrées et en production : **ImmoHab** et **Bambouk Motors**.
+
+---
+
 ## Projets
 
 | # | Projet | Stack | Lien |
@@ -15,7 +23,7 @@ Je construis des solutions complètes : du pipeline de données au déploiement 
 | 🔬 | **Détection du paludisme** : CNN entraîné sur 27 558 images NIH, accuracy 96.64% | Python · TensorFlow/Keras · Flask · Docker | [Démo](https://deep-learning-malaria-detection-znf2.onrender.com) · [GitHub](https://github.com/pa-malick/DEEP_LEARNING-MALARIA_DETECTION) |
 | 🌾 | **AgroPredict SN** : prédiction agricole ML pour les agriculteurs sénégalais | Python · ML · Streamlit · Simulation physique · DevOps | [Démo](https://pa-malick.github.io/Agro_Predict-SN/) · [GitHub](https://github.com/pa-malick/Agro_Predict-SN) |
 | 🇸🇳 | **Teranga-SN** : plateforme Big Data touristique (ingestion temps réel, ML, M2 UADB) | Kafka · Spark · Hive · HBase · Airflow · MLflow | [GitHub](https://github.com/pa-malick/TerangaSN) |
-| 🏠 | **ImmoHab** : plateforme locative full-stack, de la visite à l'encaissement, trois espaces cloisonnés (public, propriétaire, locataire), contrôle d'accès centralisé, plus de 340 tests sur trois niveaux | Next.js · TypeScript · Prisma · PostgreSQL · Better Auth · Zod · Playwright | [Site](https://immohab.vercel.app/) · [GitHub](https://github.com/pa-malick/Immohab_fullstack) |
+| 🏠 | **ImmoHab** : logiciel de gestion locative sur abonnement (SaaS), de la visite à l'encaissement, pour bailleurs et agences ; quatre espaces cloisonnés (public, propriétaire, locataire, administration), essai gratuit, facturation et paiement Wave, plus de 580 tests sur trois niveaux | Next.js · TypeScript · Prisma · PostgreSQL · Better Auth · Zod · Playwright | [Site](https://immohab.vercel.app/) · [GitHub](https://github.com/pa-malick/Immohab_fullstack) |
 | 🚗 | **Bambouk Motors** : vitrine automobile responsive pour le marché sénégalais | HTML5 · CSS3 · JavaScript · Netlify | [Site](https://bambouk-motors.netlify.app/) · [GitHub](https://github.com/pa-malick/BamboukMotors-WebSite) |
 | 💬 | **SentimentAI** : analyse de sentiment NLP sur 50 000 critiques IMDB, comparaison TF-IDF vs DistilBERT fine-tuné (89,2%) | Python · NLP · TF-IDF · DistilBERT · HuggingFace · Flask · GSAP | [Démo](https://sentimentai-df0c.onrender.com) · [GitHub](https://github.com/pa-malick/SentimentAI) |
 | 🤖 | **SenegalGPT** : assistant conversationnel FR / EN / wolof sur les documents officiels du Sénégal (Vision 2050, PSE, ANSD) | Python · LLM · RAG · NLP multilingue · HuggingFace Spaces | [Démo](https://pamalick00-senegalgpt.hf.space) · [GitHub](https://github.com/pa-malick/SenegalGPT) |

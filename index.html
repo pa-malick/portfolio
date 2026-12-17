@@ -1535,7 +1535,8 @@
                         <p class="p-desc">
                             Entre propriétaire et locataire, tout passe par un cahier et WhatsApp&nbsp;: les retards s'oublient et, au
                             moindre litige, personne n'a de trace commune. ImmoHab réunit visites, contrats, loyers et pannes
-                            dans un suivi partagé, fiabilisé par <strong>plus de 340 tests</strong>.
+                            dans un suivi partagé, proposé sur abonnement aux bailleurs et aux agences, et fiabilisé par
+                            <strong>plus de 580 tests</strong>.
                         </p>
                         <div class="p-links">
                             <a href="https://immohab.vercel.app/" target="_blank" class="p-link live"><i class="fas fa-external-link-alt"></i> Voir le site</a>
@@ -1736,7 +1737,7 @@
                     <h3 class="tl-role">Développeur freelance</h3>
                     <p class="tl-org">PM Consult · Dakar</p>
                     <ul class="tl-detail">
-                        <li>Solutions web livrées à des clients sénégalais : <b>Bambouk Motors</b> (vitrine automobile) et <b>ImmoHab</b> (gestion locative à trois espaces cloisonnés, plus de 340 tests, déployée).</li>
+                        <li>Solutions web livrées à des clients sénégalais : <b>Bambouk Motors</b> (vitrine automobile) et <b>ImmoHab</b> (logiciel de gestion locative sur abonnement, quatre espaces cloisonnés, plus de 580 tests, en production).</li>
                         <li>Du cadrage du besoin client jusqu'à la mise en production et au suivi.</li>
                     </ul>
                 </div>
@@ -2469,16 +2470,17 @@ const PROJECT_STORIES = {
   immohab: {
     icon: '🏠', badge: 'Web · Full-stack', badgeClass: 'web',
     title: 'ImmoHab · Gestion locative',
-    who: 'Pour les <b>propriétaires et les locataires</b> au Sénégal.',
+    who: 'Pour les <b>bailleurs, les agences immobilières et leurs locataires</b> au Sénégal.',
     problem: "Au Sénégal, la location se gère encore au cahier et sur WhatsApp. Le propriétaire perd de vue les loyers en retard, le locataire voit ses pannes signalées puis oubliées, et le jour où ils ne sont pas d'accord, aucun des deux n'a de trace commune : le litige se règle parole contre parole.",
-    solution: "ImmoHab réunit toute la location au même endroit, de la recherche du logement à l'encaissement. Le locataire trouve un logement, demande une visite, puis suit son bail, ses échéances et ses signalements. Le propriétaire gère son parc et ses contrats ; les échéances sont générées automatiquement, qu'il loue au jour, à la semaine ou au mois, et il note chaque paiement, en Mobile Money, en espèces ou par virement. <b>Les deux parties s'appuient enfin sur le même historique.</b>",
+    solution: "ImmoHab réunit toute la location au même endroit, de la recherche du logement à l'encaissement. Le locataire trouve un logement, demande une visite, puis suit son bail, ses échéances et ses signalements. Le propriétaire gère son parc et ses contrats ; les échéances sont générées automatiquement, qu'il loue au jour, à la semaine ou au mois, et il note chaque paiement, en Mobile Money, en espèces ou par virement ; les relances partent seules. <b>Les deux parties s'appuient enfin sur le même historique.</b> L'outil est vendu sur abonnement : un bailleur l'essaie 14 jours sans engagement, une agence travaille en équipe et rend compte à ses mandants, et l'abonnement se règle par Wave, avec une administration qui valide les paiements et suit chaque client.",
     results: [
-      "<b>Plus de 340 tests</b>, dont 65 parcours utilisateur complets joués dans un navigateur, sur bureau et sur mobile.",
+      "<b>Plus de 580 tests</b>, dont 76 parcours utilisateur complets joués dans un navigateur, sur bureau et sur mobile ; 92,8 % du code couvert.",
+      "Un vrai modèle SaaS : trois offres (Bailleur, Professionnel, Marque blanche), essai gratuit, facturation, quotas de logements et suspension automatique d'un espace impayé.",
       "Données cloisonnées : la ressource d'un autre utilisateur répond exactement comme une ressource inexistante.",
       "Utilisable sur téléphone : aucun débordement d'affichage, contrôlé de 320 à 1920 pixels.",
       "En ligne, avec des tests rejoués automatiquement à chaque envoi de code."
     ],
-    usage: "Un propriétaire ouvre son tableau de bord et voit ses encaissements du mois et ses impayés en retard. Un locataire signale une panne et le propriétaire indique qui la prend en charge. La démo en ligne utilise des logements et des comptes fictifs.",
+    usage: "Un propriétaire ouvre son tableau de bord et voit ses encaissements du mois, ses impayés en retard et l'état de son abonnement. Un locataire signale une panne et le propriétaire indique qui la prend en charge. Une agence invite ses gestionnaires et édite le compte rendu de chaque mandant. La démo en ligne utilise des logements et des comptes fictifs.",
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Better Auth', 'Zod', 'Vitest', 'Playwright'],
     links: [
       { href: 'https://immohab.vercel.app/', cls: 'live', icon: 'fas fa-external-link-alt', label: 'Voir le site' },
