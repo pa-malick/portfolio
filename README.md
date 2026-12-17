@@ -9,8 +9,10 @@ Je construis des solutions complètes : du pipeline de données au déploiement 
 
 ## PM Consult
 
-Mes projets clients et personnels sont signés **PM Consult** (Dakar), ma structure de conseil
-et d'ingénierie : développement web sur mesure, consulting SI, data & IA.
+Mes projets clients et personnels sont signés **[PM Consult](https://pmconsult.netlify.app/)** (Dakar),
+mon agence de développement web, de conseil et de data & IA : sites et applications, conseil et
+accompagnement, données et automatisation. [Voir les offres](https://pmconsult.netlify.app/#offres) ·
+[Prendre rendez-vous](https://pmconsult.netlify.app/#rendez-vous)
 Réalisations livrées et en production : **ImmoHab** et **Bambouk Motors**.
 
 ---
@@ -23,6 +25,7 @@ Réalisations livrées et en production : **ImmoHab** et **Bambouk Motors**.
 | 🔬 | **Détection du paludisme** : CNN entraîné sur 27 558 images NIH, accuracy 96.64% | Python · TensorFlow/Keras · Flask · Docker | [Démo](https://deep-learning-malaria-detection-znf2.onrender.com) · [GitHub](https://github.com/pa-malick/DEEP_LEARNING-MALARIA_DETECTION) |
 | 🌾 | **AgroPredict SN** : prédiction agricole ML pour les agriculteurs sénégalais | Python · ML · Streamlit · Simulation physique · DevOps | [Démo](https://pa-malick.github.io/Agro_Predict-SN/) · [GitHub](https://github.com/pa-malick/Agro_Predict-SN) |
 | 🇸🇳 | **Teranga-SN** : plateforme Big Data touristique (ingestion temps réel, ML, M2 UADB) | Kafka · Spark · Hive · HBase · Airflow · MLflow | [GitHub](https://github.com/pa-malick/TerangaSN) |
+| 💼 | **PM Consult** : site de l'agence, page unique orientée conversion (offres, méthode en cinq étapes, contact et réservation), Lighthouse 100 sur ordinateur | Next.js · React · TypeScript · Tailwind CSS · Framer Motion · Zod | [Site](https://pmconsult.netlify.app/) |
 | 🏠 | **ImmoHab** : logiciel de gestion locative sur abonnement (SaaS), de la visite à l'encaissement, pour bailleurs et agences ; quatre espaces cloisonnés (public, propriétaire, locataire, administration), essai gratuit, facturation et paiement Wave, plus de 580 tests sur trois niveaux | Next.js · TypeScript · Prisma · PostgreSQL · Better Auth · Zod · Playwright | [Site](https://immohab.vercel.app/) · [GitHub](https://github.com/pa-malick/Immohab_fullstack) |
 | 🚗 | **Bambouk Motors** : vitrine automobile responsive pour le marché sénégalais | HTML5 · CSS3 · JavaScript · Netlify | [Site](https://bambouk-motors.netlify.app/) · [GitHub](https://github.com/pa-malick/BamboukMotors-WebSite) |
 | 💬 | **SentimentAI** : analyse de sentiment NLP sur 50 000 critiques IMDB, comparaison TF-IDF vs DistilBERT fine-tuné (89,2%) | Python · NLP · TF-IDF · DistilBERT · HuggingFace · Flask · GSAP | [Démo](https://sentimentai-df0c.onrender.com) · [GitHub](https://github.com/pa-malick/SentimentAI) |
